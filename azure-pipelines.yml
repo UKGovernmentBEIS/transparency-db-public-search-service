@@ -21,7 +21,7 @@ pr:
 variables:
 
   # Agent VM image name
-  vmImageName: 'ubuntu-latest'
+  vmImageName: 'ubuntu-22.04'
 
 stages:
   - stage: Build
