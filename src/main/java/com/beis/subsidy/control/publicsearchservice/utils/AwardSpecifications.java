@@ -35,7 +35,8 @@ public class AwardSpecifications {
                             criteriaBuilder.like(criteriaBuilder.lower(subsidyMeasureJoin.get("scNumber")), keyword),
                             criteriaBuilder.like(criteriaBuilder.lower(subsidyMeasureJoin.get("subsidyMeasureTitle")), keyword),
                             criteriaBuilder.like(criteriaBuilder.lower(root.get("subsidyAwardDescription")), keyword),
-                            criteriaBuilder.like(criteriaBuilder.lower(root.get("legalBasis")), keyword)
+                            criteriaBuilder.like(criteriaBuilder.lower(root.get("legalBasis")), keyword),
+                            criteriaBuilder.like(root.get("awardNumber").as(String.class), keyword)
                     ));
                 }
                 if(filter.getAwardType() != null && !filter.getAwardType().isEmpty()){
