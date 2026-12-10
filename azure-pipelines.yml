@@ -35,9 +35,9 @@ stages:
           - task: JavaToolInstaller@1
             displayName: 'Set up Java 8'
             inputs:
-            versionSpec: '8'
-            jdkArchitectureOption: 'x64'
-            jdkSourceOption: 'PreInstalled'
+              versionSpec: '8'
+              jdkArchitectureOption: 'x64'
+              jdkSourceOption: 'PreInstalled'
 
           - script: |
               echo "JAVA_HOME: $JAVA_HOME"
