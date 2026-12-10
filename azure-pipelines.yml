@@ -21,7 +21,7 @@ pr:
 variables:
 
   # Agent VM image name
-  vmImageName: 'ubuntu-26.04'
+  vmImageName: 'ubuntu-latest'
 
 stages:
   - stage: Build
@@ -32,12 +32,25 @@ stages:
         pool:
           vmImage: $(vmImageName)
         steps:
+
+          - bash: |
+              set -e
+              mkdir -p "$(Agent.TempDirectory)/jdk-download"
+              
+              curl --fail --location --silent --show-error \
+                "https://api.adoptium.net/v3/binary/latest/8/ga/linux/x64/jdk/hotspot/normal/eclipse" \
+                --output "$(Agent.TempDirectory)/jdk-download/temurin8.tar.gz"
+            displayName: 'Download Temurin Java 8'
+
           - task: JavaToolInstaller@1
             displayName: 'Set up Java 8'
             inputs:
               versionSpec: '8'
               jdkArchitectureOption: 'x64'
-              jdkSourceOption: 'PreInstalled'
+              jdkSourceOption: 'LocalDirectory'
+              jdkFile: '$(Agent.TempDirectory)/jdk-download/temurin8.tar.gz'
+              jdkDestinationDirectory: '$(Agent.TempDirectory)/jdk8'
+              cleanDestinationDirectory: true
 
           - script: |
               echo "JAVA_HOME: $JAVA_HOME"
