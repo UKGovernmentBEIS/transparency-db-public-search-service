@@ -35,11 +35,16 @@ stages:
           - bash: |
               set -e
               mkdir -p "$(Agent.TempDirectory)/jdk-download"
-              
+              cd "$(Agent.TempDirectory)/jdk-download"
+              URL="https://api.adoptium.net/v3/binary/latest/8/ga/linux/x64/jdk/hotspot/normal/eclipse"
               curl --fail --location --silent --show-error \
-                "https://api.adoptium.net/v3/binary/latest/8/ga/linux/x64/jdk/hotspot/normal/eclipse" \
-                --output "$(Agent.TempDirectory)/jdk-download/temurin8.tar.gz"
-            displayName: 'Download Temurin Java 8'
+              "$URL" \
+              --output temurin8.tar.gz
+              curl --fail --location --silent --show-error \
+              "${URL}.sha256.txt" \
+              --output temurin8.tar.gz.sha256.txt
+              sha256sum -c temurin8.tar.gz.sha256.txt
+            displayName: 'Download and verify Temurin Java 8'
           - task: JavaToolInstaller@1
             displayName: 'Set up Java 8'
             inputs:
