@@ -21,7 +21,7 @@ pr:
 variables:
 
   # Agent VM image name
-  vmImageName: 'ubuntu-22.04'
+  vmImageName: 'ubuntu-26.04'
 
 stages:
   - stage: Build
@@ -32,14 +32,25 @@ stages:
         pool:
           vmImage: $(vmImageName)
         steps:
+          - task: JavaToolInstaller@1
+            displayName: 'Set up Java 8'
+            inputs:
+            versionSpec: '8'
+            jdkArchitectureOption: 'x64'
+            jdkSourceOption: 'PreInstalled'
+
+          - script: |
+              echo "JAVA_HOME: $JAVA_HOME"
+              java -version
+            displayName: 'Verify Java version'
+
           - task: Maven@4
             displayName: 'Maven Package'
             inputs:
               mavenPomFile: 'pom.xml'
               mavenOptions: '-Xmx3072m'
-              javaHomeOption: 'JDKVersion'
-              jdkVersionOption: '1.8'
-              jdkArchitectureOption: 'x64'
+              javaHomeOption: 'Path'
+              jdkDirectory: '$(JAVA_HOME)'
               publishJUnitResults: true
               testResultsFiles: '**/surefire-reports/TEST-*.xml'
               mavenVersionOption: 'Default'
